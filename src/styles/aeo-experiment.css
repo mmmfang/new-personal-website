@@ -99,9 +99,6 @@
 .phase-check{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e5eddc;color:#3f6047;font-size:.72rem;font-weight:700;position:relative;z-index:1}
 .phase-one-timeline p{margin:0;color:var(--muted);line-height:var(--leading-body)}
 .phase-one-timeline strong{color:var(--ink);font-weight:600}
-.phase-next{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-copy);margin-top:var(--space-heading-copy)}
-.phase-next>span{color:#684e96;font-size:var(--type-callout);line-height:var(--leading-heading)}
-.phase-next p{margin:0;color:var(--muted)}
 
 .baseline-record{max-width:none;margin-top:32px;padding:28px;border:1px solid rgba(23,36,59,.12);border-radius:14px;background:rgba(255,250,243,.86);box-shadow:0 14px 34px rgba(41,45,62,.07);color:var(--ink);position:relative;overflow:hidden}
 .baseline-record::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#c9bee7,#b9cbb7 58%,#e8b8bf)}
