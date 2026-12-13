@@ -1,1 +1,36 @@
-.site-header,.final-hero{background:#fbf6ee}.final-hero{border-top:1px solid rgba(23,36,59,.07)}
+.site-header,
+.final-hero {
+  background: #fbf6ee;
+}
+
+.final-hero {
+  border-block-start: 1px solid rgba(23, 36, 59, .07);
+  padding-block: 75px 90px;
+}
+
+.final-hero .minimal-copy {
+  max-width: 960px;
+}
+
+.final-hero h1 {
+  max-width: 850px;
+}
+
+.final-hero .minimal-copy > p {
+  max-width: 650px;
+  margin-block: 25px;
+}
+
+.final-hero .primary {
+  background: #725482;
+}
+
+.final-hero .primary:hover {
+  background: #5e426c;
+}
+
+@media (max-width: 620px) {
+  .final-hero {
+    padding-block: 38px 70px;
+  }
+}

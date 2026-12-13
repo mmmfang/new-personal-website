@@ -14,7 +14,6 @@ and inherit from that file before adding component CSS.
 | Subsection title | `h3` / `--type-subsection` | Cards and substantial subsections |
 | Minor heading | `h4` / `--type-minor-heading` | A stage or group within a component |
 | Body | `--type-body` | General interface and marketing copy |
-| Reading body | `--type-body-large` | Articles and experiment narratives |
 | Label | `--type-label` | Eyebrows and short uppercase labels only |
 
 ## Rhythm rules

@@ -1,4 +1,8 @@
 ---
-const { title, description, number } = Astro.props;
+const { title, description } = Astro.props;
 ---
-<li class="focus-card"><p class="focus-number" aria-hidden="true">{number}</p><h3>{title}</h3><p>{description}</p></li>
+
+<li class="focus-row">
+  <h3>{title}</h3>
+  <p>{description}</p>
+</li>

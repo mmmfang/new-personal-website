@@ -1,1 +1,11 @@
-<footer><div class="page-shell footer-inner"><p class="footer-mark">Mae Fang</p><p>Personal portfolio website.</p><p>© {new Date().getFullYear()}</p></div></footer>
+---
+const { class: className } = Astro.props;
+---
+
+<footer class={className}>
+  <div class="page-shell footer-inner">
+    <p class="footer-mark">Mae Fang</p>
+    <p>Personal portfolio website.</p>
+    <p>© {new Date().getFullYear()}</p>
+  </div>
+</footer>

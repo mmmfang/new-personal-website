@@ -1,0 +1,33 @@
+<section class="enterprise-redesigns page-shell" id="enterprise" aria-labelledby="enterprise-title">
+  <header>
+    <h2 id="enterprise-title">Future-proofing two enterprise websites</h2>
+  </header>
+  <div class="enterprise-copy">
+    <p>I've managed two enterprise website redesigns, from defining what each site needed to be future-proof to setting post-launch success metrics. Both updated the design and technology stack and included a full content audit to decide what to keep, consolidate or retire. On one, I worked with our agency to rethink navigation, bringing audience-specific journeys above the fold so visitors could see where to start.</p>
+    <p>I also owned technical SEO and launch readiness through both platform migrations, including redirects, QA and crawlability fixes. Once the sites were live, I turned visitor behavior data into hypotheses about where people were getting stuck, tested changes to content and navigation, and used the results to set priorities for the next round.</p>
+  </div>
+</section>
+
+<style>
+  .enterprise-redesigns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    column-gap: clamp(var(--space-subsection), 5vw, 4.5rem);
+    padding-block: clamp(var(--space-subsection), 6vw, 5rem);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .enterprise-copy {
+    max-width: var(--measure-copy);
+  }
+
+  .enterprise-copy > :last-child {
+    margin-block-end: 0;
+  }
+
+  @media (max-width: 900px) {
+    .enterprise-redesigns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
