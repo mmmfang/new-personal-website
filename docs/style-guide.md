@@ -10,6 +10,7 @@ and inherit from that file before adding component CSS.
 | --- | --- | --- |
 | Page title | `h1` / `--type-display` | One primary title per page |
 | Section title | `h2` / `--type-section` | Major homepage sections |
+| Compact section title | `.section-title-compact` / `--type-subsection` | A shorter visual scale for an H2 that remains a top-level section in the page outline |
 | Content heading | `--type-content-heading` | `h2` inside articles and experiment narratives |
 | Subsection title | `h3` / `--type-subsection` | Cards and substantial subsections |
 | Minor heading | `h4` / `--type-minor-heading` | A stage or group within a component |
@@ -18,8 +19,7 @@ and inherit from that file before adding component CSS.
 
 ## Rhythm rules
 
-- Every `<p>` uses `--type-body`. Reusable `.callout` components are the sole
-  deliberate exception and use `--type-callout`; do not add further
+- Every `<p>`, including callout copy, uses `--type-body`. Do not add
   paragraph-size overrides without updating the shared system.
 - Eyebrows are block-level `<span class="eyebrow">` labels and use
   `--type-label`; do not mark them up as paragraphs.

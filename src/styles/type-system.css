@@ -12,7 +12,6 @@
   --type-minor-heading: clamp(1.25rem, 1.8vw, 1.65rem);
   --type-content-heading: clamp(1.75rem, 3vw, 2.2rem);
   --type-body: 1rem;
-  --type-callout: 1.15rem;
   --type-action: 0.9rem;
   --type-label: 0.72rem;
 
@@ -47,7 +46,8 @@ h6 {
 
 h1 { font-size: var(--type-display); }
 h2 { font-size: var(--type-section); }
-h3 { font-size: var(--type-subsection); }
+h3,
+.section-title-compact { font-size: var(--type-subsection); }
 h4 { font-size: var(--type-minor-heading); }
 
 p,
@@ -160,9 +160,6 @@ li {
 
 .callout > p:last-child {
   margin: 0;
-  font-family: var(--serif);
-  font-size: var(--type-callout) !important;
-  line-height: 1.45;
 }
 
 /* Section-heading components own layout; this file owns their rhythm. */
@@ -189,9 +186,6 @@ li {
 
 nav li,
 .proof-row li,
-.footer-inner,
-.phase-scorecard,
-.baseline-record,
-.detail-metrics {
+.footer-inner {
   line-height: var(--leading-compact);
 }

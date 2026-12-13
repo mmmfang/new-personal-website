@@ -1,209 +1,232 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'; import Footer from '../components/Footer.astro'; import { siteContent } from '../data/siteContent'; import '../styles/aeo-experiment.css';
-const { aeoExperiment } = siteContent;
-const phaseOneChanges = [
-  ['Launched dedicated domain', ' sew-whats-next.com.'],
-  ['Created homepage', ' that clearly described Sew What’s Next as a sewing planning app that matches fabric you already own with sewing patterns.'],
-  ['Published a supporting page', ' targeting the prompts being tracked.'],
-  ['Added real product snapshots', ' to demonstrate a functioning app.'],
-  ['Added technical schema', ' and fixed the sitemap to match the new domain.'],
-  ['Verified crawlability', ', submitted the page and sitemap through Google Search Console, and began monitoring indexing.'],
-];
-const measurementOne = [
-  { platform: 'ChatGPT', result: '3 of 15', rate: 20, gained: true },
-  { platform: 'Claude', result: '0 of 15', rate: 0, gained: false },
-  { platform: 'Google AI Mode', result: '0 of 15', rate: 0, gained: false },
-  { platform: 'Gemini', result: '0 of 15', rate: 0, gained: false },
-];
-const measurementTwo = [
-  { platform: 'ChatGPT', result: '5 of 15', rate: 33, gained: true },
-  { platform: 'Claude', result: '0 of 15', rate: 0, gained: false },
-  { platform: 'Google AI Mode', result: '0 of 15', rate: 0, gained: false },
-  { platform: 'Gemini', result: '0 of 15', rate: 0, gained: false },
-];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { siteContent } from '../data/siteContent';
+
+const { aeoExperiment: experiment, featuredProject: app } = siteContent;
+const roundOneCount = experiment.measurementOne.citedRecommendations.replace('/', ' of ');
+const roundTwoCount = experiment.measurementTwo.citedRecommendations.replace('/', ' of ');
+const roundTwoRate = experiment.measurementTwo.chatGptVisibility;
 ---
-<BaseLayout title="Sew What’s Next AEO Experiment | Mae Fang" description="A public Answer Engine Optimization experiment that tested whether Sew What’s Next could become discoverable in AI-generated answers for sewing planning and fabric stash queries."><main id="main-content" class="experiment-page page-shell"><a class="back-link" href="/">← Back to homepage</a><header class="experiment-page-header"><span class="eyebrow">AI Search Lab · Experiment paused</span><h1>Sew What’s Next AEO Experiment</h1><p>A measurable, public test of whether a new niche product can earn visibility in AI-generated answers.</p>
-  <aside class="featured-result" aria-label="Latest experiment result">
-    <div class="featured-result-change">
-      <span class="featured-result-label">Latest result</span>
-      <span class="featured-result-numbers"><span>0%</span><span aria-hidden="true">→</span><strong>33%</strong></span>
-    </div>
-    <div class="featured-result-copy"><strong>ChatGPT visibility by Round 2</strong><span>5 of 15 prompts · 5 cited recommendations</span></div>
-    <a class="featured-result-link" href="#measurement-two-title">See the latest results <span aria-hidden="true">↓</span></a>
-  </aside>
-</header>
-<section><h2>Experiment Overview</h2><p>{aeoExperiment.description}</p><p>{aeoExperiment.process}</p></section>
-<section><h2>Methodology</h2><ol class="method-list"><li><strong>Establish a baseline.</strong> Run a fixed set of 15 prompts and record mentions, citations, competitors, and answer patterns.</li><li><strong>Analyze competing answers.</strong> Study the products and sources surfaced for sewing planning, fabric stash, and pattern-matching queries.</li><li><strong>Make targeted changes.</strong> Improve first-party content and technical signals based on gaps revealed by the baseline.</li><li><strong>Rerun and document.</strong> Repeat the frozen prompt set, compare results, and publish what changed.</li></ol></section>
-<section><h2>Baseline</h2><p>The first frozen test establishes the starting point. These numbers do not claim improvement; they give future experiment rounds something consistent to compare against.</p>
-  <div class="baseline-record" aria-label="Experiment baseline scorecard">
-    <div class="baseline-record-top"><span>Baseline scorecard</span><time datetime="2026-08-15">{aeoExperiment.baseline.date}</time></div>
-    <div class="baseline-platforms" aria-label="Platforms tested">{aeoExperiment.baseline.platforms.map(platform => <span>{platform}</span>)}</div>
-    <dl class="baseline-results">
-      <div><dt>Prompt set</dt><dd>{aeoExperiment.baseline.promptSet}</dd></div>
-      <div><dt>Total responses</dt><dd>{aeoExperiment.baseline.totalResponses}</dd></div>
-      <div><dt>Brand mentions</dt><dd>{aeoExperiment.baseline.mentions}</dd></div>
-      <div><dt>Citation rate</dt><dd>{aeoExperiment.baseline.citationRate}</dd></div>
-    </dl>
-  </div></section>
-<section class="phase-one" aria-labelledby="phase-one-title">
-  <header class="phase-one-header">
-    <div class="phase-one-kicker"><span class="eyebrow">Phase 1</span><time datetime="2026-08-15">August 15–19, 2026</time></div>
-    <h2 id="phase-one-title">Build the AEO Foundation</h2>
-    <p>After establishing a <strong>0% AI visibility baseline</strong>, I focused on making Sew What’s Next easier for search and answer engines to discover, understand, and connect with its core use case.</p>
-  </header>
-  <div class="phase-one-work">
-    <h3>What I implemented after the baseline</h3>
-    <ol class="phase-one-timeline">
-      {phaseOneChanges.map(([action, detail]) => <li><span class="phase-check" aria-hidden="true">✓</span><p><strong>{action}</strong>{detail}</p></li>)}
-    </ol>
-  </div>
-  <aside class="phase-hypothesis callout" aria-labelledby="phase-hypothesis-title">
-    <span class="callout-label" id="phase-hypothesis-title">The hypothesis</span>
-    <p>Clear product positioning, stronger connections between the app and its supporting content, and pages built around relevant questions may improve Sew What’s Next’s visibility in AI-generated answers.</p>
-  </aside>
-</section>
-<section class="measurement-one" aria-labelledby="measurement-one-title">
-  <header class="measurement-header">
-    <div class="measurement-kicker"><span class="eyebrow">Measurement 1</span><time datetime="2026-09-03">September 3, 2026</time></div>
-    <h2 id="measurement-one-title">ChatGPT visibility reached 20%</h2>
-    <p>After Phase 1, Sew What’s Next appeared in 3 of 15 ChatGPT responses. All three recommendations cited sew-whats-next.com.</p>
-  </header>
-  <div class="visibility-shift" data-visibility-shift data-start="0" data-target="20">
-    <div class="result-highlight">
-      <span class="result-label">ChatGPT visibility</span>
-      <div class="result-number" aria-hidden="true"><span data-count>0</span>%</div>
-      <span class="result-delta">Up 20 percentage points</span>
-    </div>
-    <div class="platform-results" aria-label="Visibility by platform">
-      {measurementOne.map(item => (
-        <div class:list={["platform-result", { "platform-result-gain": item.gained }]}>
-          <span class="platform-name">{item.platform}</span>
-          <span class="platform-track" aria-hidden="true"><span style={`--result-width: ${item.rate}%`}></span></span>
-          <span class="platform-rate">{item.rate}%</span>
-          <span class="platform-count">{item.result}</span>
-        </div>
-      ))}
-    </div>
-    <p class="sr-only">ChatGPT visibility increased from 0 percent to 20 percent. Claude, Google AI Mode, and Gemini remained at 0 percent.</p>
-  </div>
-  <ul class="result-proof" aria-label="ChatGPT result details">
-    <li><strong>3 of 15</strong><span>cited recommendations</span></li>
-    <li><strong>2</strong><span>ranked first</span></li>
-    <li><strong>1</strong><span>ranked second</span></li>
-  </ul>
-  <p class="measurement-note"><strong>A note about the result:</strong> The increase happened after Phase 1, but this test cannot prove that those changes caused it. AI answers can change from one test to the next.</p>
-</section>
-<section aria-labelledby="learning-title">
-  <h2 id="learning-title">What I learned from Round 1</h2>
-  <ol class="learning-list">
-    <li><p><strong>Clear positioning helped ChatGPT find and cite the product.</strong> After I launched the website and added copy focused on what I wanted the app to be known for, ChatGPT surfaced it for specific prompts in a niche without a clear category leader.</p></li>
-    <li><p><strong>Publishing a website does not make it a trusted source.</strong> This matches my SEO experience: “If you build it, they will come” is not true. Google and Gemini did not cite the site simply because it was online. A new site still needs trust signals such as backlinks, external references, and domain authority.</p></li>
-    <li><p><strong>Other answer engines still favored established sources.</strong> Claude, Gemini, and Google AI Mode surfaced better-known products that have been around longer and appear in “best sewing app” articles. This matches AEO research I’ve read suggesting that Claude gives significant weight to third-party mentions from established media outlets.</p></li>
-  </ol>
-</section>
-<section aria-labelledby="phase-two-title">
-  <header class="measurement-header">
-    <div class="measurement-kicker"><span class="eyebrow">Phase 2</span><time datetime="2026-09">September 2026</time></div>
-    <h2 id="phase-two-title">Test an off-site signal</h2>
-    <p>I contributed to an existing Reddit discussion about sewing tools. I kept the comment useful and non-promotional, and I did not link to Sew What’s Next.</p>
-  </header>
-  <aside class="phase-hypothesis callout" aria-labelledby="phase-two-hypothesis-title">
-    <span class="callout-label" id="phase-two-hypothesis-title">The hypothesis</span>
-    <p>A relevant third-party mention might help answer engines connect Sew What’s Next with the problem it solves.</p>
-  </aside>
-</section>
-<section class="measurement-two" aria-labelledby="measurement-two-title">
-  <header class="measurement-header">
-    <div class="measurement-kicker"><span class="eyebrow">Measurement 2</span><time datetime="2026-09-29">September 29, 2026</time></div>
-    <h2 id="measurement-two-title">ChatGPT visibility reached 33%</h2>
-    <p>Sew What’s Next appeared in 5 of 15 ChatGPT responses, up from 3 in the previous round. The recommendations stayed concentrated around the product’s core use case: deciding what to sew and matching fabric with patterns.</p>
-  </header>
-  <div class="visibility-shift" data-visibility-shift data-start="20" data-target="33">
-    <div class="result-highlight">
-      <span class="result-label">ChatGPT visibility</span>
-      <div class="result-number" aria-hidden="true"><span data-count>20</span>%</div>
-      <span class="result-delta">Up 13 points since Round 1</span>
-    </div>
-    <div class="platform-results" aria-label="Round 2 visibility by platform">
-      {measurementTwo.map(item => (
-        <div class:list={["platform-result", { "platform-result-gain": item.gained }]}>
-          <span class="platform-name">{item.platform}</span>
-          <span class="platform-track" aria-hidden="true"><span style={`--result-width: ${item.rate}%`}></span></span>
-          <span class="platform-rate">{item.rate}%</span>
-          <span class="platform-count">{item.result}</span>
-        </div>
-      ))}
-    </div>
-    <p class="sr-only">ChatGPT visibility increased from 20 percent to 33 percent. Claude, Google AI Mode, and Gemini remained at 0 percent.</p>
-  </div>
-  <ul class="result-proof" aria-label="Round 2 result details">
-    <li><strong>5 of 15</strong><span>cited recommendations</span></li>
-    <li><strong>33%</strong><span>ChatGPT visibility</span></li>
-    <li><strong>0%</strong><span>on the other platforms</span></li>
-  </ul>
-  <p class="measurement-note"><strong>A note about the result:</strong> I could not identify any visibility change caused by the Reddit comment. The overall ChatGPT increase may reflect stronger product association, normal answer variation, or other factors this test cannot isolate.</p>
-</section>
-<section aria-labelledby="round-two-learning-title">
-  <h2 id="round-two-learning-title">What I learned from Round 2</h2>
-  <ol class="learning-list">
-    <li><p><strong>A buried Reddit comment was not enough.</strong> My first test produced no observable change. The comment may have been too deep in the discussion, and without a link, the connection to Sew What’s Next may have been too weak.</p></li>
-    <li><p><strong>The frozen prompts help the experiment, but they are not the best long-term tracking set.</strong> Some prompts lead to general sewing advice instead of product recommendations. In a real AEO program, I would refine the set using actual search behavior, visibility opportunities, and business value. Here, I am keeping the prompts frozen so each round stays comparable.</p></li>
-    <li><p><strong>A competitor appears to be adopting similar AEO strategies.</strong> It is moving beyond inventory tracking toward predictive, AI-assisted project planning and publishing targeted content around that position. It now appears alongside Sew What’s Next for prompts where my app had been a leading answer, making it a priority competitor to monitor.</p></li>
-    <li><p><strong>AI visibility is still platform-specific.</strong> ChatGPT cited Sew What’s Next in 5 of 15 responses, while Claude, Google AI Mode, and Gemini remained at 0. This aligns with what I’ve observed throughout the experiment: those platforms appear to rely more heavily on third-party mentions and established credibility than on first-party website content alone.</p></li>
-  </ol>
-</section>
-<section aria-labelledby="results-history-title">
-  <h2 id="results-history-title">Results over time</h2>
-  <ol class="results-history">
-    <li><time datetime="2026-08-15">August 15, 2026</time><div><strong>Round 0 · Baseline</strong><p>ChatGPT visibility began at 0 of 15 prompts, or 0%.</p></div></li>
-    <li><time datetime="2026-09-03">September 3, 2026</time><div><strong>Measurement 1 · After Phase 1</strong><p>ChatGPT visibility reached 3 of 15 prompts, or 20%. Claude, Google AI Mode, and Gemini remained at 0%.</p></div></li>
-    <li><time datetime="2026-09-29">September 29, 2026</time><div><strong>Measurement 2 · After the first off-site test</strong><p>ChatGPT visibility reached 5 of 15 prompts, or 33%. The other platforms remained at 0%, and the Reddit contribution produced no observable lift.</p></div></li>
-  </ol>
-</section>
-<section aria-labelledby="experiment-update-title">
-  <h2 id="experiment-update-title">Round 3: Testing on live Reddit threads and relevant forums</h2>
-  <p>Paused on <time datetime="2026-11-01">November 1, 2026</time>.</p>
-  <p>For Round 3, I planned to test whether participating in active Reddit threads and relevant sewing forums could improve AI search visibility. The Reddit thread I planned to follow up on was locked, and I paused the experiment when I realized continuing would mean promoting Sew What’s Next in communities that didn’t allow commercial promotion.</p>
-  <p>I could also see the app starting to show up alongside established sewing businesses in AI answers. I wanted to keep the project focused on learning how AI search works.</p>
-  <p>The experiment was designed to test whether a small, relatively new website could improve its visibility in AI-generated answers through AEO tactics. It did: Sew What’s Next began appearing in ChatGPT responses for several of the prompts I was tracking, giving me a useful real-world case study in what worked, what didn’t, and where the limits of AEO alone begin to show.</p>
-</section>
-<script>
-  document.querySelectorAll('[data-visibility-shift]').forEach((visibilityGraphic) => {
-    const count = visibilityGraphic.querySelector('[data-count]');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = Number(visibilityGraphic.dataset.start ?? 0);
-    const target = Number(visibilityGraphic.dataset.target ?? 0);
 
-    const revealResult = () => {
-      visibilityGraphic.classList.add('is-visible');
+<BaseLayout
+  title="Sew What’s Next AEO Experiment | Mae Fang"
+  description="How I designed and ran an answer engine optimization experiment for Sew What’s Next using 15 prompts across four AI platforms."
+>
+  <main id="main-content" class="experiment-page page-shell">
+    <a class="back-link text-link" href="/"><span aria-hidden="true">←</span> Back to homepage</a>
+    <header class="experiment-page-header">
+      <span class="eyebrow">AI Search Lab · Experiment paused</span>
+      <h1>Sew What’s Next AEO Experiment</h1>
+      <p>I designed and ran an answer engine optimization (AEO) experiment using Sew What’s Next, a sewing planning app I built. I wanted to see whether AI assistants would recommend it when someone described the problem it solves.</p>
+      <a class="text-link" href="#results-history-title">See the results <span aria-hidden="true">↓</span></a>
+    </header>
 
-      if (!count) return;
-      if (prefersReducedMotion) {
-        count.textContent = String(target);
-        return;
-      }
+    <section class="report-section" aria-labelledby="results-history-title">
+      <h2 id="results-history-title">Results by round</h2>
+      <p>By Round 2, ChatGPT cited Sew What’s Next in <strong>{roundTwoCount} responses ({roundTwoRate})</strong>, up from 0 of 15 at baseline.</p>
+      <figure class="report-evidence">
+        <table aria-labelledby="results-history-title" aria-describedby="results-context">
+          <thead>
+            <tr>
+              <th scope="col">Round &amp; hypothesis</th>
+              <th scope="col">What I did</th>
+              <th scope="col">Observed result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><strong>Baseline</strong> Could AI assistants already find or cite the app?</th>
+              <td>Ran the same 15 prompts across four platforms before making changes.</td>
+              <td>ChatGPT cited the app in 0 of 15 responses.</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Round 1 · AEO foundation</strong> Could clearer positioning and a crawlable site help AI assistants discover the app?</th>
+              <td>Updated the site’s content and technical setup, added a custom domain.</td>
+              <td>ChatGPT cited the app in {roundOneCount} responses.</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Round 2 · Off-site mention</strong> Could a relevant discussion help AI assistants connect the app with the problem it solves?</th>
+              <td>Contributed to a Reddit discussion without linking to the app.</td>
+              <td>ChatGPT cited the app in {roundTwoCount} responses ({roundTwoRate}). I couldn’t isolate an effect from the comment.</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>Round 3 · Community discussions</strong> I wanted to test participation in active Reddit threads and sewing forums.</th>
+              <td>Planned a follow-up. (Paused because the Reddit thread was locked and other communities prohibited commercial promotion.)</td>
+              <td>ChatGPT cited the app in {roundTwoCount} ({roundTwoRate}) in the last completed round. Round 3 paused before measurement.</td>
+            </tr>
+          </tbody>
+        </table>
+        <figcaption id="results-context">Claude, Google AI Mode, and Gemini stayed at zero across the completed measurements.</figcaption>
+      </figure>
+    </section>
 
-      const duration = 900;
-      let startTime;
-      const updateCount = (time) => {
-        startTime ??= time;
-        const progress = Math.min((time - startTime) / duration, 1);
-        count.textContent = String(Math.round(start + progress * (target - start)));
-        if (progress < 1) window.requestAnimationFrame(updateCount);
-      };
-      window.requestAnimationFrame(updateCount);
-    };
+    <section class="report-section" aria-labelledby="method-title">
+      <span class="eyebrow">Baseline · <time datetime="2026-08-15">August 15, 2026</time></span>
+      <h2 class="section-title-compact" id="method-title">How I set up the test</h2>
+      <p>I ran the same 15 prompts on ChatGPT, Claude, Google AI Mode, and Gemini. The prompts covered deciding what to sew, organizing a fabric stash, and matching fabric with patterns. Across 60 baseline responses, Sew What’s Next received zero mentions or citations.</p>
+      <ol class="report-method">
+        <li><strong>Measure visibility.</strong> I recorded brand mentions, sources cited, competing products, and recommendation order. I counted a citation when a response referenced the app’s website as a source.</li>
+        <li><strong>Study the answers.</strong> I looked at which products and sources each platform surfaced for the questions I was tracking.</li>
+        <li><strong>Make targeted changes.</strong> I used what I found to guide updates to content and technical setup.</li>
+        <li><strong>Rerun and document.</strong> I kept the prompts fixed so I could compare the same questions across rounds.</li>
+      </ol>
+    </section>
 
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        revealResult();
-        observer.disconnect();
-      }, { threshold: 0.35 });
-      observer.observe(visibilityGraphic);
-    } else {
-      revealResult();
+    <section class="report-section" aria-labelledby="phase-one-title">
+      <span class="eyebrow">Round 1 · Measured <time datetime="2026-09-03">September 3, 2026</time></span>
+      <h2 class="section-title-compact" id="phase-one-title">Making the app easier to find and understand</h2>
+      <p id="phase-hypothesis-title">At baseline, none of the four platforms had mentioned Sew What’s Next. I started with the part I could control: how clearly the website explained the app and how easily search engines could crawl it.</p>
+      <h3>What I changed</h3>
+      <ul class="report-list">
+        <li>Launched a dedicated domain for <a href={app.link}>Sew What’s Next</a>.</li>
+        <li>Wrote a homepage explaining how the app matches fabric with patterns sewists already own.</li>
+        <li>Published a supporting page that addressed the questions I was tracking.</li>
+        <li>Added screenshots showing the app in use.</li>
+        <li>Added structured data and updated the sitemap.</li>
+        <li>Verified crawlability, submitted the page and sitemap in Google Search Console, and monitored indexing.</li>
+      </ul>
+      <h3 id="measurement-one-title">What I took into Round 2</h3>
+      <p id="learning-title">Of the three ChatGPT recommendations that cited the site, two ranked the app first and one ranked it second. The responses that surfaced it focused on deciding what to sew with fabric and patterns people already owned. Claude, Google AI Mode, and Gemini continued to surface more established products and sources.</p>
+      <p>I’d released several changes together, so which ones contributed to the increase remained open. That made off-site visibility the next thing I wanted to investigate.</p>
+    </section>
+
+    <section class="report-section" aria-labelledby="phase-two-title">
+      <span class="eyebrow">Round 2 · Measured <time datetime="2026-09-29">September 29, 2026</time></span>
+      <h2 class="section-title-compact" id="phase-two-title">Testing a third-party mention</h2>
+      <p id="phase-two-hypothesis-title">I wanted to see whether a relevant third-party mention could help answer engines connect Sew What’s Next with the problem it solves.</p>
+      <h3>What I tested</h3>
+      <p>I contributed a comment to an existing Reddit discussion about sewing tools. I kept it useful and left out a link to the app.</p>
+      <h3 id="measurement-two-title">What I observed</h3>
+      <ul class="report-list">
+        <li>ChatGPT’s citations continued to cluster around deciding what to sew and matching fabric with patterns. I couldn’t identify a change attributable to the Reddit comment. The comment sat deep in the discussion and omitted a link. I’d consider both factors in a follow-up test.</li>
+        <li>A competitor appeared alongside Sew What’s Next for prompts where my app had been a leading answer. I saw it expand from inventory tracking into AI-assisted project planning and publish content about that use case. That gave me a specific competitor to monitor.</li>
+        <li>Claude, Google AI Mode, and Gemini continued to surface more established sources. That reinforced the importance of tracking results separately by platform.</li>
+      </ul>
+      <p id="round-two-learning-title" class="report-note"><strong>How I’d improve the test.</strong> The fixed set made rounds comparable. Some prompts invited general sewing advice, so for ongoing tracking I’d prioritize questions that reflect how people search, where the product could appear, and what matters to the business.</p>
+    </section>
+
+    <section class="report-section" aria-labelledby="experiment-update-title">
+      <span class="eyebrow">Round 3 · Paused <time datetime="2026-11-01">November 1, 2026</time></span>
+      <h2 class="section-title-compact" id="experiment-update-title">Why I paused the forum test</h2>
+      <p><strong>What I planned.</strong> I wanted to test whether participating in active Reddit threads and relevant sewing forums could improve AI search visibility.</p>
+      <p><strong>Why I paused.</strong> The thread I planned to follow up on was locked, and continuing would have meant promoting the app in communities that prohibited commercial promotion. I’d already started seeing the app alongside established sewing businesses in AI answers, and I wanted to keep the project focused on what I could learn about AI search.</p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .experiment-page {
+    max-width: 920px;
+    padding-block: var(--space-subsection) clamp(var(--space-subsection), 6vw, 5rem);
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-block-end: var(--space-subsection);
+  }
+
+  .experiment-page-header {
+    padding-block-end: var(--space-subsection);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .experiment-page-header p {
+    max-width: var(--measure-copy);
+  }
+
+  .report-section {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem);
+  }
+
+  .report-section + .report-section {
+    border-block-start: 1px solid var(--line);
+  }
+
+  .report-section:last-child {
+    padding-block-end: 0;
+  }
+
+  .report-section > :last-child {
+    margin-block-end: 0;
+  }
+
+  .report-method,
+  .report-list {
+    padding-inline-start: var(--space-heading-copy);
+  }
+
+  .report-method { list-style: decimal; }
+  .report-list { list-style: disc; }
+
+  .report-note {
+    padding-inline-start: var(--space-copy);
+    border-inline-start: 3px solid var(--lav);
+  }
+
+  .report-evidence {
+    margin: var(--space-heading-copy) 0 0;
+    background: var(--paper);
+  }
+
+  .report-evidence table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .report-evidence thead {
+    background: color-mix(in srgb, var(--lav) 32%, var(--paper));
+  }
+
+  .report-evidence :is(th, td) {
+    padding: 0.875rem;
+    border: 1px solid var(--line);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .report-evidence th:first-child,
+  .report-evidence td:last-child,
+  .report-evidence th:last-child {
+    width: 35%;
+  }
+
+  .report-evidence tbody th {
+    font-weight: 400;
+  }
+
+  .report-evidence tbody th strong {
+    display: block;
+    margin-block-end: var(--space-list-item);
+  }
+
+  .report-evidence tbody td:last-child {
+    font-weight: 600;
+  }
+
+  .report-evidence figcaption {
+    padding: var(--space-copy);
+    border: 1px solid var(--line);
+    border-block-start: 0;
+  }
+
+  .text-link,
+  .report-list a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 560px) {
+    .report-evidence table {
+      font-size: var(--type-action);
+      line-height: var(--leading-compact);
     }
-  });
-</script>
-</main><Footer/></BaseLayout>
+
+    .report-evidence :is(th, td) {
+      padding: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
